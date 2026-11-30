@@ -290,32 +290,38 @@
   /* ─── PARTNERS (LIGHT — just after hero) ─── */
   .partners-section {
     background: var(--light);
-    padding: 72px 80px;
+    padding: 96px 80px;
   }
-  .partners-label {
-    text-align: center;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-    color: #aaa; margin-bottom: 44px;
+  .partners-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+  .partners-head .eyebrow { margin-bottom: 14px; }
+  .partners-head h2 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #0F1628; }
+  .partners-head p { margin-top: 14px; font-size: 16px; line-height: 1.7; color: #5A6478; }
+  /* Grille 4 × 2 de grandes cartes, logos en couleurs */
+  .partners-logos {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    max-width: 1080px; margin: 0 auto;
   }
-  .partners-logos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px; }
   .partner-item {
     display: flex; align-items: center; justify-content: center;
-    padding: 20px 28px;
+    height: 150px; padding: 26px 32px;
     background: #fff;
-    border: 1px solid rgba(0,0,0,0.07);
-    border-radius: 14px;
-    height: 88px; min-width: 140px; max-width: 210px;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    border: 1px solid rgba(15,22,40,0.06);
+    border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(15,22,40,0.04), 0 10px 30px -12px rgba(0,106,108,0.14);
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.2s;
   }
-  .partner-item:hover { border-color: rgba(0,184,188,0.4); box-shadow: 0 4px 20px rgba(0,184,188,0.08); transform: translateY(-2px); }
+  .partner-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,184,188,0.35);
+    box-shadow: 0 2px 4px rgba(15,22,40,0.04), 0 22px 44px -14px rgba(0,106,108,0.26);
+  }
   .partner-item img {
-    max-height: 50px; max-width: 150px; width: auto; height: auto; object-fit: contain;
-    filter: grayscale(40%) opacity(0.8);
-    transition: filter 0.2s;
+    max-height: 82px; max-width: 78%; width: auto; height: auto; object-fit: contain;
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
   }
-  .partner-item:hover img { filter: grayscale(0%) opacity(1); }
+  .partner-item:hover img { transform: scale(1.04); }
   /* logo-dark-bg = logo blanc conçu pour fond sombre → on inverse pour fond clair */
-  .partner-item img.logo-dark-bg { filter: invert(1) grayscale(30%) opacity(0.65); }
+  .partner-item img.logo-dark-bg { filter: invert(1); }
 
   /* ─── SERVICES (DARK) ─── */
   .services-section {
@@ -648,7 +654,7 @@
     /* Photo réelle visible dès l'arrivée sur mobile/tablette, au-dessus du titre */
     .hero-right { display: block; order: -1; height: 52vh; min-height: 320px; max-height: 560px; }
     .hero-right-overlay { background: linear-gradient(to top, var(--bg) 0%, rgba(8,13,26,0.25) 35%, transparent 65%); }
-    .partners-section { padding: 56px 40px; }
+    .partners-section { padding: 80px 40px; }
     .services-section, .how-section, .agents-section, .certs-section, .faq-section { padding-left: 40px; padding-right: 40px; }
     .split-1, .split-2 { grid-template-columns: 1fr; gap: 48px; padding: 80px 40px; }
     .big-circle { width: 320px; height: 320px; padding: 48px; }
@@ -665,9 +671,11 @@
   @media (max-width: 768px) {
     .nav-links { display: none; }
     .hero-left { padding: 4px 24px 56px; }
-    .partners-section { padding: 48px 24px; }
-    .partner-item { min-width: 120px; padding: 16px 20px; height: 76px; }
-    .partner-item img { max-height: 40px; max-width: 120px; }
+    .partners-section { padding: 64px 24px; }
+    .partners-head { margin-bottom: 32px; }
+    .partners-logos { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .partner-item { height: 110px; padding: 18px 20px; border-radius: 16px; }
+    .partner-item img { max-height: 60px; max-width: 82%; }
     .services-section, .how-section, .agents-section, .certs-section, .faq-section { padding: 72px 24px; }
     .split-1, .split-2 { padding: 72px 24px; }
     .svc-cards { grid-template-columns: 1fr; }
@@ -769,40 +777,35 @@
 
 <!-- ─────────────── PARTENAIRES (LIGHT — juste après le hero) ─────────────── -->
 <section aria-label="Nos partenaires" class="partners-section" data-reveal="" id="partenaires">
-  <p class="partners-label" data-i18n="index.partnerssection.h2_nos_partenaires_de_confia">Nos partenaires de confiance</p>
+  <div class="partners-head">
+    <div class="eyebrow on-light">Nos partenaires de confiance</div>
+    <h2>Ils nous confient leurs locaux</h2>
+    <p>Écoles, hôtels, commerces et entreprises, en Wallonie comme à Bruxelles.</p>
+  </div>
   <div class="partners-logos">
     <div class="partner-item">
       <img alt="École Singelijn (Bruxelles)" src="Brand_assets/partners/singelijn.webp" width="738" height="297" loading="lazy"/>
     </div>
     <div class="partner-item">
-      <img alt="Les Cabanes de Rensiwez" src="Brand_assets/partners/rensiwez.webp" loading="lazy"/>
-    </div>
-    <div class="partner-item">
-      <img alt="Durbuy Music" class="logo-dark-bg" src="Brand_assets/partners/durbuy-music.avif" loading="lazy"/>
-    </div>
-    <div class="partner-item">
-      <img alt="Les Cabanes des Dolimarts" src="Brand_assets/partners/dolimarts.webp" loading="lazy"/>
-    </div>
-    <div class="partner-item">
-      <img alt="Le Château de Haltinne" src="Brand_assets/partners/haltinne.avif" loading="lazy"/>
-    </div>
-    <div class="partner-item">
-      <img alt="Cabinet Catherine Dewé" src="Brand_assets/partners/psychologue-dewe.webp" loading="lazy"/>
-    </div>
-    <div class="partner-item">
-      <img alt="Wood Wide" src="Brand_assets/partners/woodwide.svg" loading="lazy"/>
+      <img alt="Les Cabanes de Rensiwez" src="Brand_assets/partners/rensiwez-trim.webp" loading="lazy"/>
     </div>
     <div class="partner-item">
       <img alt="Medi-Market" src="Brand_assets/partners/medi-market.jpeg" loading="lazy"/>
     </div>
     <div class="partner-item">
-      <img alt="Urban Chic" src="Brand_assets/partners/urbanchic.png" loading="lazy"/>
+      <img alt="Urban Chic" src="Brand_assets/partners/urbanchic-trim.webp" loading="lazy"/>
     </div>
     <div class="partner-item">
       <img alt="Delhaize" src="Brand_assets/partners/delhaize.png" loading="lazy"/>
     </div>
     <div class="partner-item">
-      <img alt="Beobank" src="Brand_assets/partners/beobank.webp" loading="lazy"/>
+      <img alt="Beobank" src="Brand_assets/partners/beobank-trim.webp" loading="lazy"/>
+    </div>
+    <div class="partner-item">
+      <img alt="Athénée Royal Liège 1 Charles Rogier" src="Brand_assets/partners/ar-liege1.webp" width="554" height="600" loading="lazy"/>
+    </div>
+    <div class="partner-item">
+      <img alt="ibis Hotels" src="Brand_assets/partners/ibis.webp" width="509" height="512" loading="lazy"/>
     </div>
   </div>
 </section>
